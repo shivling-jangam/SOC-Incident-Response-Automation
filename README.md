@@ -2,11 +2,6 @@
 
 [🚀 Live Demo](https://your-actual-app.streamlit.app)
 
-# SOC Incident Response Automation
-
-[🚀 Live Demo](https://your-actual-app.streamlit.app)
-
-# SOC Incident Response Automation
 
 A beginner-friendly SOC portfolio project for collecting and reviewing **synthetic security alerts**.
 
