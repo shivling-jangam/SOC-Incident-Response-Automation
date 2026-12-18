@@ -1,0 +1,71 @@
+[
+  {
+    "source": "Linux Authentication",
+    "error_contains": "missing required field(s): host",
+    "payload": {
+      "timestamp": "2026-01-05T10:00:00Z",
+      "message": "Failed password for root from 203.0.113.5 port 1"
+    }
+  },
+  {
+    "source": "Windows Security",
+    "error_contains": "no timezone",
+    "payload": {
+      "EventID": 4625,
+      "TimeCreated": "2026-01-05T10:00:00",
+      "Computer": "WS-1"
+    }
+  },
+  {
+    "source": "Windows Security",
+    "error_contains": "EventID must be a number",
+    "payload": {
+      "EventID": "abc",
+      "TimeCreated": "2026-01-05T10:00:00Z",
+      "Computer": "WS-1"
+    }
+  },
+  {
+    "source": "Phishing",
+    "error_contains": "missing required field(s): subject",
+    "payload": {
+      "received": "2026-01-05T10:00:00Z",
+      "from": "a@b.example",
+      "to": "c@d.example"
+    }
+  },
+  {
+    "source": "AWS CloudTrail",
+    "error_contains": "not a valid ISO 8601",
+    "payload": {
+      "eventTime": "yesterday",
+      "eventName": "StopLogging",
+      "eventSource": "cloudtrail.amazonaws.com"
+    }
+  },
+  {
+    "source": "Network",
+    "error_contains": "missing required field(s): signature",
+    "payload": {
+      "timestamp": "2026-01-05T10:00:00Z",
+      "src_ip": "1.2.3.4",
+      "dst_ip": "5.6.7.8"
+    }
+  },
+  {
+    "source": "Manual",
+    "error_contains": "missing required field(s): title",
+    "payload": {
+      "detected_at": "2026-01-05T10:00:00Z"
+    }
+  },
+  {
+    "source": "Linux Authentication",
+    "error_contains": "must be a JSON object",
+    "payload": [
+      "not",
+      "an",
+      "object"
+    ]
+  }
+]

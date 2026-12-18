@@ -1,0 +1,37 @@
+[
+  {
+    "timestamp": "2026-01-05T10:00:03Z",
+    "host": "web01",
+    "message": "Failed password for invalid user admin from 203.0.113.5 port 52113 ssh2"
+  },
+  {
+    "timestamp": "2026-01-05T10:00:07Z",
+    "host": "web01",
+    "message": "Failed password for root from 203.0.113.5 port 52114 ssh2"
+  },
+  {
+    "timestamp": "2026-01-05T10:00:12Z",
+    "host": "web01",
+    "message": "Failed password for root from 203.0.113.5 port 52120 ssh2"
+  },
+  {
+    "timestamp": "2026-01-05T11:15:40Z",
+    "host": "web01",
+    "message": "Accepted publickey for deploy from 198.51.100.20 port 40022 ssh2"
+  },
+  {
+    "timestamp": "2026-01-05T11:20:01Z",
+    "host": "db01",
+    "message": "Invalid user oracle from 192.0.2.77 port 33100"
+  },
+  {
+    "timestamp": "2026-01-05T11:42:10Z",
+    "host": "web01",
+    "message": "sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx"
+  },
+  {
+    "timestamp": "2026-01-05T12:00:00Z",
+    "host": "web01",
+    "message": "pam_unix(cron:session): session opened for user root"
+  }
+]

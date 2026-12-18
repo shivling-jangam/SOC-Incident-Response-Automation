@@ -1,0 +1,20 @@
+[
+  {
+    "title": "User reports unexpected MFA prompts",
+    "detected_at": "2026-01-05T07:50:00Z",
+    "description": "User received several MFA prompts they did not start.",
+    "affected_user": "r.menon",
+    "affected_asset": "laptop-114"
+  },
+  {
+    "title": "Lost company laptop",
+    "detected_at": "2026-01-05T06:10:00Z",
+    "affected_user": "k.das",
+    "affected_asset": "laptop-072"
+  },
+  {
+    "title": "Suspicious USB device found",
+    "detected_at": "2026-01-05T13:00:00Z",
+    "source_ip": "not-an-ip"
+  }
+]

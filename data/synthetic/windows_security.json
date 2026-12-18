@@ -1,0 +1,44 @@
+[
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-01-05T09:58:00Z",
+    "Computer": "WS-FIN-07",
+    "TargetUserName": "svc-backup",
+    "IpAddress": "198.51.100.44",
+    "LogonType": 3
+  },
+  {
+    "EventID": 4624,
+    "TimeCreated": "2026-01-05T09:59:30Z",
+    "Computer": "WS-FIN-07",
+    "TargetUserName": "svc-backup",
+    "IpAddress": "198.51.100.44",
+    "LogonType": 3
+  },
+  {
+    "EventID": 4720,
+    "TimeCreated": "2026-01-05T10:05:00Z",
+    "Computer": "DC-01",
+    "TargetUserName": "tempadmin",
+    "SubjectUserName": "svc-backup"
+  },
+  {
+    "EventID": 4740,
+    "TimeCreated": "2026-01-05T10:10:00Z",
+    "Computer": "DC-01",
+    "TargetUserName": "jdoe",
+    "IpAddress": "-"
+  },
+  {
+    "EventID": 4672,
+    "TimeCreated": "2026-01-05T10:12:00Z",
+    "Computer": "DC-01",
+    "SubjectUserName": "tempadmin"
+  },
+  {
+    "EventID": 4688,
+    "TimeCreated": "2026-01-05T10:14:00Z",
+    "Computer": "WS-FIN-07",
+    "TargetUserName": "svc-backup"
+  }
+]

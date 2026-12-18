@@ -1,0 +1,43 @@
+[
+  {
+    "received": "2026-01-05T08:30:00Z",
+    "from": "billing@secure-pay.example",
+    "to": "a.kumar@corp.example",
+    "subject": "Invoice 4471 overdue: act now",
+    "sending_ip": "198.51.100.9",
+    "auth_results": {
+      "spf": "fail",
+      "dkim": "none",
+      "dmarc": "fail"
+    },
+    "urls": [
+      "http://secure-pay.example/login.php",
+      "http://198.51.100.9/pay"
+    ]
+  },
+  {
+    "received": "2026-01-05T08:45:00Z",
+    "from": "it-helpdesk@corp-support.example",
+    "to": [
+      "m.rao@corp.example",
+      "s.iyer@corp.example"
+    ],
+    "subject": "Password expires today",
+    "urls": [
+      "https://corp-support.example/reset"
+    ]
+  },
+  {
+    "received": "2026-01-05T09:00:00+05:30",
+    "from": "undisclosed sender",
+    "to": "n.shah@corp.example",
+    "subject": "Prize notification"
+  },
+  {
+    "received": "2026-01-05T09:20:00Z",
+    "from": "hr@corp.example",
+    "to": "p.nair@corp.example",
+    "subject": "Updated holiday policy",
+    "urls": "not-a-list"
+  }
+]

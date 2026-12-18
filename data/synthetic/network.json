@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2026-01-05T10:00:00Z",
+    "src_ip": "203.0.113.5",
+    "dst_ip": "10.0.0.5",
+    "proto": "TCP",
+    "dst_port": 22,
+    "signature": "Possible SSH scan"
+  },
+  {
+    "timestamp": "2026-01-05T10:20:00Z",
+    "src_ip": "10.0.0.23",
+    "dst_ip": "198.51.100.53",
+    "proto": "UDP",
+    "dst_port": 53,
+    "signature": "DNS query to suspicious domain evil-login.example"
+  },
+  {
+    "timestamp": "2026-01-05T10:30:00Z",
+    "src_ip": "10.0.0.23",
+    "dst_ip": "203.0.113.80",
+    "proto": "TCP",
+    "dst_port": 443,
+    "signature": "Repeated outbound connections every 60 seconds"
+  },
+  {
+    "timestamp": "2026-01-05T10:40:00Z",
+    "src_ip": "192.0.2.15",
+    "dst_ip": "n/a",
+    "signature": "Malformed packet"
+  }
+]
