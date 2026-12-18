@@ -1,9 +1,9 @@
 # SOC Incident Response Automation
 
-[🚀 Live Demo](https://your-actual-app.streamlit.app)
+[🚀 Live Demo](https://soc-incident-response-automation-n7jemuehb8o3kolasnlud8.streamlit.app)
 
 
-[🚀 Live Demo](https://your-actual-app.streamlit.app)
+
 
 # SOC Incident Response Automation
 
