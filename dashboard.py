@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import make_engine
 from app.models.models import Alert, AuditLog, Incident
-from app.services.threat_intel import analyze_indicator_context
+from scripts.load_synthetic import main as load_synthetic_data
 
 st.set_page_config(
     page_title="SOC Operations Dashboard",
@@ -124,19 +124,29 @@ with st.sidebar:
         st.rerun()
     st.divider()
     st.caption("Local portfolio project • Read-only dashboard")
-
 try:
+    # Your dashboard loading code
+    engine = get_engine()
+    from sqlalchemy import func
+    from app.core.db import init_db
+
+    init_db(engine)
+
+    with Session(engine) as session:
+        alert_count = session.query(func.count(Alert.id)).scalar() or 0
+
+    if alert_count == 0:
+        load_synthetic_data()
+
     alerts = load_records(Alert, Alert.received_at)
     incidents = load_records(Incident, Incident.updated_at)
     audit_entries = load_records(AuditLog, AuditLog.timestamp)
-except Exception as exc:
-    st.error("Could not read the local database. Check your virtual environment and database configuration.")
-    st.exception(exc)
-    st.stop()
 
-alert_df = alerts_frame(alerts)
-incident_df = incidents_frame(incidents)
-audit_df = audit_frame(audit_entries)
+except Exception as exc:
+    st.error(f"Could not load dashboard data: {exc}")
+    alerts = []
+    incidents = []
+    audit_entries = []
 
 if page == "Overview":
     st.subheader("Operations overview")
