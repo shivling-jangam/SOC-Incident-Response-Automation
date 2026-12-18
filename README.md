@@ -98,3 +98,8 @@ Do not report the test suite as passing until this command has completed success
 4. Add MITRE ATT&CK reference data with source/version tracking.
 5. Add CI with automated tests and linting.
 6. Deploy only after security controls and configuration are reviewed.
+
+
+## Phase 6 – Threat Intelligence
+
+See [PHASE6_SETUP.md](PHASE6_SETUP.md) for setup and limitations. This phase adds offline IOC extraction, explainable heuristic triage, and low-confidence keyword-based ATT&CK hypotheses. No external reputation API is called.

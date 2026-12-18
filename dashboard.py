@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import make_engine
 from app.models.models import Alert, AuditLog, Incident
+from app.services.threat_intel import analyze_indicator_context
 
 st.set_page_config(
     page_title="SOC Operations Dashboard",
@@ -116,7 +117,7 @@ with st.sidebar:
     st.header("Navigation")
     page = st.radio(
         "Select view",
-        ["Overview", "Alerts", "Incidents", "Audit log", "About"],
+        ["Overview", "Alerts", "Incidents", "Threat Intelligence", "Audit log", "About"],
         label_visibility="collapsed",
     )
     if st.button("↻ Refresh data", use_container_width=True):
@@ -212,6 +213,41 @@ elif page == "Incidents":
         if status_filter != "All":
             view = view[view["Status"] == status_filter]
         st.dataframe(view, use_container_width=True, hide_index=True)
+
+elif page == "Threat Intelligence":
+    st.subheader("Threat intelligence workbench")
+    st.caption("Offline IOC extraction and explainable triage • Synthetic data only")
+    if not alerts:
+        st.info("No alerts found. Load synthetic data with `python -m scripts.load_synthetic`.")
+    else:
+        alert_options = {f"{a.alert_id} · {getattr(a.source, 'value', a.source)}": a for a in alerts}
+        selected_label = st.selectbox("Choose an alert to analyze", list(alert_options))
+        selected_alert = alert_options[selected_label]
+        analysis = analyze_indicator_context(selected_alert.raw_payload)
+        st.markdown("#### Indicator inventory")
+        ioc = analysis["iocs"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("IP addresses", len(ioc["ips"]))
+        c2.metric("Domains", len(ioc["domains"]))
+        c3.metric("URLs", len(ioc["urls"]))
+        c4.metric("File hashes", len(ioc["file_hashes"]))
+        st.json(ioc)
+        st.markdown("#### Explainable triage")
+        st.metric("Heuristic risk score", f"{analysis['risk_score']}/100", analysis["risk_label"])
+        if analysis["risk_reasons"]:
+            st.dataframe(pd.DataFrame([
+                {"Rule": r["rule"], "Points": r["points"], "Matched terms": ", ".join(r["matched_terms"])}
+                for r in analysis["risk_reasons"]
+            ]), use_container_width=True, hide_index=True)
+        else:
+            st.info("No configured suspicious keyword rule matched. IOC presence alone is not a malicious verdict.")
+        st.markdown("#### Tentative MITRE ATT&CK mappings")
+        if analysis["mitre_matches"]:
+            st.dataframe(pd.DataFrame(analysis["mitre_matches"]), use_container_width=True, hide_index=True)
+        else:
+            st.info("No configured ATT&CK keyword hypothesis matched this alert.")
+        st.markdown("#### Enrichment status")
+        st.info(analysis["enrichment"]["note"])
 
 elif page == "Audit log":
     st.subheader("Audit trail")
