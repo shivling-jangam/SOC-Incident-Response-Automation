@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 from app.core.db import make_engine
 from app.models.models import Alert, AuditLog, Incident
 from scripts.load_synthetic import main as load_synthetic_data
-
+from app.services.threat_intel import analyze_indicator_context
 st.set_page_config(
     page_title="SOC Operations Dashboard",
     page_icon="🛡️",
