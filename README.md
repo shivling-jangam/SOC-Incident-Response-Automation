@@ -1,5 +1,9 @@
 # SOC Incident Response Automation
 
+[🚀 Live Demo](https://your-actual-app.streamlit.app)
+
+# SOC Incident Response Automation
+
 A beginner-friendly SOC portfolio project for collecting and reviewing **synthetic security alerts**.
 
 > **Current verified source status:** The uploaded repository contains the Phase 2 alert-ingestion foundation plus a Phase 5 read-only Streamlit dashboard. The Phase 3 incident-management API/workflow was not present in the uploaded ZIP. The dashboard therefore shows incident records only if they already exist in the configured database; it does not invent incidents.
