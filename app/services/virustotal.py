@@ -23,8 +23,15 @@ class VirusTotalConfigurationError(VirusTotalError):
 
 
 def get_api_key():
-    """Return the configured API key without exposing it."""
+    """Read the key from environment variables or Streamlit secrets."""
     key = os.getenv("VIRUSTOTAL_API_KEY", "").strip()
+
+    if not key:
+        try:
+            import streamlit as st
+            key = str(st.secrets.get("VIRUSTOTAL_API_KEY", "")).strip()
+        except Exception:
+            key = ""
 
     if not key:
         raise VirusTotalConfigurationError(

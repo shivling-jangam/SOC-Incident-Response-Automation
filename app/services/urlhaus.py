@@ -21,11 +21,21 @@ class URLhausConfigurationError(URLhausError):
 
 
 def get_api_key():
+    """Read the key from environment variables or Streamlit secrets."""
     key = os.getenv("URLHAUS_AUTH_KEY", "").strip()
+
+    if not key:
+        try:
+            import streamlit as st
+            key = str(st.secrets.get("URLHAUS_AUTH_KEY", "")).strip()
+        except Exception:
+            key = ""
+
     if not key:
         raise URLhausConfigurationError(
-            "URLhaus Auth-Key is not configured in .env."
+            "URLhaus Auth-Key is not configured."
         )
+
     return key
 
 
