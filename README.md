@@ -237,3 +237,42 @@ B.Tech Artificial Intelligence and Machine Learning Student | Aspiring SOC Analy
 ---
 
 *Built as a hands-on cybersecurity portfolio project to demonstrate SOC monitoring, detection engineering, threat intelligence, threat hunting, and incident response fundamentals.*
+---
+
+## 📸 Project Screenshots
+
+### SOC Operations Dashboard
+
+![Dashboard Overview](screenshots/overview.png)
+
+### Alert Monitoring and Investigation
+
+![Alert Monitoring](screenshots/alert-monitoring.png)
+
+![Investigation](screenshots/investigation.png)
+
+### Detection Engineering and Incident Response
+
+![Detection Engineering](screenshots/detection-engineering.png)
+
+![Incident Response Playbooks](screenshots/incident%20-response-%20playbook.png)
+
+### SOC Alert Correlation and Threat Hunting
+
+![Alert Correlation](screenshots/SOC-alert-correlation%26%20threat%20hunting.png)
+
+### IOC Reputation and Threat Intelligence
+
+![IOC Reputation Engine](screenshots/IOC-reputation-engine.png)
+
+![Threat Intelligence](screenshots/threat-intelligence.png)
+
+![VirusTotal Integration](screenshots/virustotal.png)
+
+![URLhaus Integration](screenshots/urlhaus.png)
+
+### Testing and Deployment Evidence
+
+![110 Automated Tests Passed](screenshots/passed-110-test-result-vscode.png)
+
+![GitHub Deployment](screenshots/Github-push-deployment.png)
