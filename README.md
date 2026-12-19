@@ -147,12 +147,24 @@ cp .env.example .env
 
 Add your own API credentials locally in `.env`:
 
+
 ```text
 VIRUSTOTAL_API_KEY=your_virustotal_api_key
 URLHAUS_AUTH_KEY=your_urlhaus_auth_key
 ```
 
 **Security note:** Never commit `.env`, share API keys, or upload credentials to GitHub. The `.env` file is ignored by Git. Core project features can be explored without external API credentials; live external lookups require valid provider credentials.
+
+Add your own API credentials locally in `.env`:
+
+```text
+VIRUSTOTAL_API_KEY=your_virustotal_api_key
+URLHAUS_AUTH_KEY=your_urlhaus_auth_key
+```
+
+**Security note:** Never commit `.env`, share API keys, or upload credentials to GitHub. The `.env` file is ignored by Git. Core project features can be explored without external API credentials; live external lookups require valid provider credentials.
+
+**Streamlit Cloud deployment:** For deployed applications, configure `VIRUSTOTAL_API_KEY` and `URLHAUS_AUTH_KEY` in your app's **Settings → Secrets**. The application supports both environment variables and Streamlit Cloud Secrets. Never publish actual credentials in your repository.
 
 ### 5. Run the FastAPI backend
 
