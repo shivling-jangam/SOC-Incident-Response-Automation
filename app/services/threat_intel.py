@@ -143,5 +143,5 @@ def analyze_indicator_context(payload):
     }
 
 def indicator_fingerprint(indicator_type, value):
-    raw = f"{indicator_type}:{value}".encode("utf-8")
+    raw = f"{indicator_type}:{value}".encode()
     return hashlib.sha256(raw).hexdigest()

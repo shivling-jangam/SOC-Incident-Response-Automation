@@ -9,7 +9,7 @@ perform containment, or modify security records.
 from __future__ import annotations
 
 import json
-from datetime import timezone
+from datetime import UTC
 
 import pandas as pd
 import streamlit as st
@@ -18,8 +18,9 @@ from sqlalchemy.orm import Session
 
 from app.core.db import make_engine
 from app.models.models import Alert, AuditLog, Incident
-from scripts.load_synthetic import main as load_synthetic_data
 from app.services.threat_intel import analyze_indicator_context
+from scripts.load_synthetic import main as load_synthetic_data
+
 st.set_page_config(
     page_title="SOC Operations Dashboard",
     page_icon="🛡️",
@@ -58,8 +59,8 @@ def iso(value):
     if value is None:
         return "—"
     if value.tzinfo is None:
-        value = value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        value = value.replace(tzinfo=UTC)
+    return value.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def alerts_frame(alerts):
@@ -120,14 +121,14 @@ with st.sidebar:
         ["Overview", "Alerts", "Incidents", "Threat Intelligence", "Audit log", "About"],
         label_visibility="collapsed",
     )
-    if st.button("↻ Refresh data", use_container_width=True):
+    if st.button("↻ Refresh data", width="stretch"):
         st.rerun()
     st.divider()
     st.caption("Local portfolio project • Read-only dashboard")
 try:
-    # Your dashboard loading code
     engine = get_engine()
     from sqlalchemy import func
+
     from app.core.db import init_db
 
     init_db(engine)
@@ -142,11 +143,16 @@ try:
     incidents = load_records(Incident, Incident.updated_at)
     audit_entries = load_records(AuditLog, AuditLog.timestamp)
 
-except Exception as exc:
+except Exception as exc:  # noqa: BLE001  (show any load problem in the UI instead of crashing)
     st.error(f"Could not load dashboard data: {exc}")
     alerts = []
     incidents = []
     audit_entries = []
+
+# Build the tables once. These names are used by every page below.
+alert_df = alerts_frame(alerts)
+incident_df = incidents_frame(incidents)
+audit_df = audit_frame(audit_entries)
 
 if page == "Overview":
     st.subheader("Operations overview")
@@ -186,7 +192,7 @@ if page == "Overview":
 
     st.markdown("#### Latest alerts")
     if alerts:
-        st.dataframe(alert_df.drop(columns=["Raw payload"]).head(10), use_container_width=True, hide_index=True)
+        st.dataframe(alert_df.drop(columns=["Raw payload"]).head(10), width="stretch", hide_index=True)
     else:
         st.info("The dashboard is running, but the database has no alerts yet.")
 
@@ -199,7 +205,7 @@ elif page == "Alerts":
         selected_source = st.selectbox("Filter by source", sources)
         view = alert_df if selected_source == "All" else alert_df[alert_df["Source"] == selected_source]
         st.caption(f"Showing {len(view)} alert(s)")
-        st.dataframe(view.drop(columns=["Raw payload"]), use_container_width=True, hide_index=True)
+        st.dataframe(view.drop(columns=["Raw payload"]), width="stretch", hide_index=True)
         selected_id = st.selectbox("Inspect alert payload", view["Alert ID"].tolist())
         selected = next(item for item in alerts if item.alert_id == selected_id)
         st.json(selected.raw_payload)
@@ -222,7 +228,7 @@ elif page == "Incidents":
             view = view[view["Severity"] == severity_filter]
         if status_filter != "All":
             view = view[view["Status"] == status_filter]
-        st.dataframe(view, use_container_width=True, hide_index=True)
+        st.dataframe(view, width="stretch", hide_index=True)
 
 elif page == "Threat Intelligence":
     st.subheader("Threat intelligence workbench")
@@ -248,12 +254,12 @@ elif page == "Threat Intelligence":
             st.dataframe(pd.DataFrame([
                 {"Rule": r["rule"], "Points": r["points"], "Matched terms": ", ".join(r["matched_terms"])}
                 for r in analysis["risk_reasons"]
-            ]), use_container_width=True, hide_index=True)
+            ]), width="stretch", hide_index=True)
         else:
             st.info("No configured suspicious keyword rule matched. IOC presence alone is not a malicious verdict.")
         st.markdown("#### Tentative MITRE ATT&CK mappings")
         if analysis["mitre_matches"]:
-            st.dataframe(pd.DataFrame(analysis["mitre_matches"]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(analysis["mitre_matches"]), width="stretch", hide_index=True)
         else:
             st.info("No configured ATT&CK keyword hypothesis matched this alert.")
         st.markdown("#### Enrichment status")
@@ -264,7 +270,7 @@ elif page == "Audit log":
     if audit_df.empty:
         st.info("No audit events found.")
     else:
-        st.dataframe(audit_df, use_container_width=True, hide_index=True)
+        st.dataframe(audit_df, width="stretch", hide_index=True)
 
 else:
     st.subheader("About this dashboard")

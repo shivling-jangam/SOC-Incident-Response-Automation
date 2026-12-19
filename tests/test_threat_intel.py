@@ -1,5 +1,6 @@
 from app.services.threat_intel import analyze_indicator_context, extract_iocs, indicator_fingerprint
 
+
 def test_extracts_synthetic_ips_domains_urls_and_hashes():
     payload = {
         "src_ip": "203.0.113.5",
