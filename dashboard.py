@@ -23,6 +23,7 @@ from app.services.threat_intel import analyze_indicator_context
 from scripts.load_synthetic import main as load_synthetic_data
 from dashboard_phase7 import render_phase7_section
 from dashboard_phase8 import render_phase8_playbooks
+from dashboard_phase9 import render_phase9_section
 
 
 st.set_page_config(
@@ -143,7 +144,7 @@ with st.sidebar:
     st.header("Navigation")
     page = st.radio(
         "Select view",
-        ["Overview", "Alerts", "Incidents", "Threat Intelligence", "Detection Engineering", "Incident Response Playbooks", "Audit log", "About"],
+        ["Overview", "Alerts", "Incidents", "Threat Intelligence", "Detection Engineering", "Incident Response Playbooks", "SOC Alert Correlation", "Audit log", "About"],
         label_visibility="collapsed",
     )
     if st.button("↻ Refresh data", use_container_width=True):
@@ -358,6 +359,9 @@ elif page == "Detection Engineering":
 
 elif page == "Incident Response Playbooks":
     render_phase8_playbooks(db_url=DATABASE_URL)
+
+elif page == "SOC Alert Correlation":
+    render_phase9_section(alerts)
 
 elif page == "Audit log":
     st.subheader("Audit trail")

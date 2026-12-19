@@ -45,6 +45,16 @@ A practical Security Operations Center (SOC) portfolio project built to demonstr
 - Decision history and playbook audit trail.
 - Simulation-only response actions; no real containment is performed.
 
+### Phase 9: SOC Alert Correlation and Threat Hunting
+
+- Correlates authentication events using source IP addresses.
+- Detects repeated failed login attempts within a configurable time window.
+- Detects failed logins followed by successful authentication.
+- Generates explainable heuristic risk scores and severity labels.
+- Displays correlated evidence and chronological investigation timelines.
+- Integrates with the existing Streamlit SOC dashboard.
+- Uses stored synthetic alerts; no live threat containment is performed.
+
 ## Technology Stack
 
 - Python
@@ -139,8 +149,10 @@ http://localhost:8501
 4. **Threat Intelligence** — offline IOC extraction and heuristic triage.
 5. **Detection Engineering** — evaluate synthetic telemetry against detection rules.
 6. **Incident Response Playbooks** — review playbooks and record simulated analyst decisions.
-7. **Audit log** — inspect the main application's audit events.
-8. **About** — project capabilities and limitations.
+7. **SOC Alert Correlation** — identify repeated failed logins, suspicious authentication sequences, risk scores, and investigation timelines.
+
+8. **Audit log** — inspect the main application's audit events.
+9. **About** — project capabilities and limitations.
 
 ## Run Tests
 
@@ -162,6 +174,7 @@ The test suite includes unit tests and dashboard regression tests. Report the te
 - Authentication and role-based access control are not implemented.
 - Audit records stored in a local SQLite database are not tamper-proof against someone with direct database-file access.
 - Do not expose this training application with real sensitive data.
+- Phase 9 correlation is based on available parsed fields and configured time windows. It is a training aid, not proof of compromise or a replacement for analyst investigation.
 
 ## Future Improvements
 

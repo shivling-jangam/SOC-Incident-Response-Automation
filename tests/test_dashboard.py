@@ -15,6 +15,7 @@ PAGES = [
     "Threat Intelligence",
     "Detection Engineering",
     "Incident Response Playbooks",
+    "SOC Alert Correlation",
     "Audit log",
     "About",
 ]
