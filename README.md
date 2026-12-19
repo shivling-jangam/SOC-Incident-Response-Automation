@@ -4,7 +4,7 @@
 
 A practical Security Operations Center (SOC) portfolio project built to demonstrate alert monitoring, threat intelligence analysis, detection engineering, and simulated incident response workflows.
 
-**Project status:** Phases 1–8 completed. Built with Python, FastAPI, Streamlit, SQLite, SQLAlchemy, and Pandas.
+**Project status:** Phases 1–10 completed. Built with Python, FastAPI, Streamlit, SQLite, SQLAlchemy, and Pandas.
 
 ## Features
 
@@ -54,6 +54,17 @@ A practical Security Operations Center (SOC) portfolio project built to demonstr
 - Displays correlated evidence and chronological investigation timelines.
 - Integrates with the existing Streamlit SOC dashboard.
 - Uses stored synthetic alerts; no live threat containment is performed.
+
+
+### Phase 10: IOC Reputation Engine
+
+- Validates and normalizes IP addresses, domains, URLs, and file hashes.
+- Enriches indicators using a local JSON training feed.
+- Supports manual IOC investigation and alert-based enrichment.
+- Provides SIMULATED_MATCH, NOT_IN_LOCAL_FEED, and INVALID_INDICATOR statuses.
+- Displays confidence, source, description, and indicator fingerprints.
+- Unknown indicators are not automatically classified as benign.
+- No external reputation APIs or API keys are used in this phase.
 
 ## Technology Stack
 
@@ -150,9 +161,10 @@ http://localhost:8501
 5. **Detection Engineering** — evaluate synthetic telemetry against detection rules.
 6. **Incident Response Playbooks** — review playbooks and record simulated analyst decisions.
 7. **SOC Alert Correlation** — identify repeated failed logins, suspicious authentication sequences, risk scores, and investigation timelines.
+8. **IOC Reputation Engine** — investigate IPs, domains, URLs, and file hashes using a local simulated threat-intelligence feed.
 
-8. **Audit log** — inspect the main application's audit events.
-9. **About** — project capabilities and limitations.
+9. **Audit log** — inspect the main application's audit events.
+10. **About** — project capabilities and limitations.
 
 ## Run Tests
 
@@ -175,6 +187,11 @@ The test suite includes unit tests and dashboard regression tests. Report the te
 - Audit records stored in a local SQLite database are not tamper-proof against someone with direct database-file access.
 - Do not expose this training application with real sensitive data.
 - Phase 9 correlation is based on available parsed fields and configured time windows. It is a training aid, not proof of compromise or a replacement for analyst investigation.
+
+
+- Phase 10 uses a simulated local IOC feed. SIMULATED_MATCH is not confirmation of real-world malicious activity.
+- NOT_IN_LOCAL_FEED means no local match was found; it does not establish that an indicator is safe.
+- External threat-intelligence provider integrations are not enabled.
 
 ## Future Improvements
 

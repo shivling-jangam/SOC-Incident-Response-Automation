@@ -1,0 +1,38 @@
+{
+  "feed_name": "SOC Project Simulated IOC Feed",
+  "feed_type": "training_only",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "198.51.100.77",
+      "status": "SIMULATED_MATCH",
+      "confidence": "training-only",
+      "source": "SOC local simulation feed",
+      "description": "Synthetic IP used to demonstrate IOC reputation matching."
+    },
+    {
+      "type": "domain",
+      "value": "training-malware.example",
+      "status": "SIMULATED_MATCH",
+      "confidence": "training-only",
+      "source": "SOC local simulation feed",
+      "description": "Reserved example domain used for safe training."
+    },
+    {
+      "type": "url",
+      "value": "https://training-malware.example/payload.bin",
+      "status": "SIMULATED_MATCH",
+      "confidence": "training-only",
+      "source": "SOC local simulation feed",
+      "description": "Synthetic URL used to demonstrate URL reputation matching."
+    },
+    {
+      "type": "sha256",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "SIMULATED_MATCH",
+      "confidence": "training-only",
+      "source": "SOC local simulation feed",
+      "description": "Fake SHA-256 value used for safe hash enrichment testing."
+    }
+  ]
+}

@@ -16,6 +16,7 @@ PAGES = [
     "Detection Engineering",
     "Incident Response Playbooks",
     "SOC Alert Correlation",
+    "IOC Reputation Engine",
     "Audit log",
     "About",
 ]
