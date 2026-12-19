@@ -16,6 +16,7 @@ import streamlit as st
 from sqlalchemy import func, inspect, select
 from sqlalchemy.orm import Session
 
+from app.core.config import DATABASE_URL
 from app.core.db import init_db, make_engine
 from app.models.models import Alert, AuditLog, Incident
 from app.services.threat_intel import analyze_indicator_context
@@ -136,7 +137,7 @@ def audit_frame(records):
 
 
 st.title("🛡️ SOC Operations Center")
-st.caption("Security alert visibility and incident monitoring • Synthetic data only")
+st.caption("SOC monitoring, detection engineering and simulated incident response • Synthetic data only")
 
 with st.sidebar:
     st.header("Navigation")
@@ -149,7 +150,7 @@ with st.sidebar:
         st.cache_resource.clear()
         st.rerun()
     st.divider()
-    st.caption("Local portfolio project • Read-only dashboard")
+    st.caption("Local portfolio project • Analyst workflows • Simulation only")
 
 
 # Initialize database and load demo alerts if the database is empty.
@@ -356,7 +357,7 @@ elif page == "Detection Engineering":
     render_phase7_section()
 
 elif page == "Incident Response Playbooks":
-    render_phase8_playbooks()
+    render_phase8_playbooks(db_url=DATABASE_URL)
 
 elif page == "Audit log":
     st.subheader("Audit trail")
@@ -376,7 +377,7 @@ else:
         - Displays alert-source counts, incident severity counts and recent activity.
         - Filters alerts and incidents and allows inspection of synthetic alert payloads.
         - Provides offline IOC extraction and explainable heuristic triage.
-        - Uses a read-only workflow; it does not perform containment or external actions.
+        - Supports simulated analyst approval and rejection through Phase 8 playbooks.
 
         **Data and safety**
         - Synthetic training data only.

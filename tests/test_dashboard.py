@@ -8,7 +8,16 @@ from streamlit.testing.v1 import AppTest
 from app.core import config
 
 DASHBOARD = str(Path(__file__).resolve().parents[1] / "dashboard.py")
-PAGES = ["Overview", "Alerts", "Incidents", "Threat Intelligence", "Audit log", "About"]
+PAGES = [
+    "Overview",
+    "Alerts",
+    "Incidents",
+    "Threat Intelligence",
+    "Detection Engineering",
+    "Incident Response Playbooks",
+    "Audit log",
+    "About",
+]
 
 
 @pytest.fixture()

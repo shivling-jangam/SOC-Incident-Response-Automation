@@ -2,104 +2,181 @@
 
 [🚀 Live Demo](https://soc-incident-response-automation-3wsk6ryahazp7mq37zraro.streamlit.app)
 
-A beginner-friendly SOC portfolio project for collecting and reviewing **synthetic security alerts**.
+A practical Security Operations Center (SOC) portfolio project built to demonstrate alert monitoring, threat intelligence analysis, detection engineering, and simulated incident response workflows.
 
-> **Current verified source status:** The uploaded repository contains the Phase 2 alert-ingestion foundation plus a Phase 5 read-only Streamlit dashboard. The Phase 3 incident-management API/workflow was not present in the uploaded ZIP. The dashboard therefore shows incident records only if they already exist in the configured database; it does not invent incidents.
+**Project status:** Phases 1–8 completed. Built with Python, FastAPI, Streamlit, SQLite, SQLAlchemy, and Pandas.
 
-## Features currently present
+## Features
 
-- Six alert adapters: Linux Authentication, Windows Security, Phishing, AWS CloudTrail, Network and Manual.
-- Alert normalization and validation.
-- Deterministic alert fingerprints for duplicate detection.
-- Synthetic sample data and malformed-input examples.
-- Audit events for alert ingestion.
-- SQLite persistence.
-- **Phase 5 dashboard:** alert overview, source charts, incident queue (when incident rows exist), audit log and raw payload inspection.
+### Phase 1–2: Alert Ingestion and Normalization
+- Multiple synthetic alert sources: Linux Authentication, Windows Security, Phishing, AWS CloudTrail, Network, and Manual.
+- Alert normalization and input validation.
+- Deterministic fingerprints for duplicate detection.
+- SQLite persistence and ingestion audit events.
 
-## Technology
+### Phase 3–4: Incident Management Foundation
+- Incident-related data models and supporting project foundations.
+- Incident records can be displayed when available in the configured database.
 
-Python, FastAPI, SQLAlchemy, SQLite, Streamlit and Pandas.
+### Phase 5: SOC Operations Dashboard
+- Operations overview and alert metrics.
+- Alert filtering and raw payload inspection.
+- Incident queue and severity/status views.
+- Audit log visibility.
 
-## macOS setup
+### Phase 6: Threat Intelligence
+- Offline IOC extraction for IP addresses, domains, URLs, and file hashes.
+- Explainable heuristic risk scoring.
+- Tentative keyword-based MITRE ATT&CK hypotheses.
+- No external reputation API is required.
 
-From the repository root:
+### Phase 7: Detection Engineering
+- JSON-based detection rules.
+- Synthetic security telemetry.
+- Threshold-based detection logic.
+- Detection results and filtering in the dashboard.
+- Broad MITRE tactic/category hypotheses.
+
+### Phase 8: Incident Response Playbooks
+- Sample incident classification for brute-force, phishing, malware, and suspicious-login scenarios.
+- Recommended response actions.
+- Severity and risk scoring.
+- Analyst approval or rejection workflow.
+- Decision history and playbook audit trail.
+- Simulation-only response actions; no real containment is performed.
+
+## Technology Stack
+
+- Python
+- FastAPI
+- Streamlit
+- SQLite
+- SQLAlchemy
+- Pandas
+- Pytest
+- JSON-based detection rules and playbooks
+
+## Project Structure
+
+```text
+SOC-Incident-Response-Automation/
+├── app/
+├── data/
+├── detections/
+├── docs/
+├── playbooks/
+├── scripts/
+├── tests/
+├── ui/
+├── dashboard.py
+├── dashboard_phase7.py
+├── dashboard_phase8.py
+├── requirements.txt
+├── requirements-dev.txt
+└── README.md
+```
+
+## macOS Setup
+
+Open Terminal and move into the project directory:
+
+```bash
+cd SOC-Incident-Response-Automation
+```
+
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements-dev.txt
 ```
 
-## Load synthetic data
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+```
+
+## Load Synthetic Data
 
 ```bash
 python -m scripts.load_synthetic
 ```
 
-The loader is designed to be idempotent. It uses synthetic training records only.
+The project uses synthetic training data. Do not upload real company logs or personal information.
 
-## Start the API
-
-```bash
-uvicorn app.main:app --reload
-```
-
-- Health check: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
-
-The API in the uploaded source currently exposes only the health endpoint. Alert ingestion is implemented as a service, but a corresponding HTTP route was not present in the uploaded `app/main.py`.
-
-## Start the Streamlit dashboard
-
-Open a **second Terminal tab/window**, go to the repository root, activate the virtual environment, and run:
+## Run the FastAPI Service
 
 ```bash
-streamlit run dashboard.py
+python -m uvicorn app.main:app --reload
 ```
 
-Streamlit will print a local URL, usually http://localhost:8501.
+- Health endpoint: http://127.0.0.1:8000/health
+- API documentation: http://127.0.0.1:8000/docs
 
-The dashboard reads the same SQLite database configured by `SOC_DATABASE_URL` (default `sqlite:///./soc.db`). Start it from the repository root so the relative default database path resolves consistently.
+Check the implemented API routes in `app/main.py` before assuming that a workflow is available through HTTP. Some project workflows are implemented as Python services or dashboard features.
 
-### Dashboard pages
+## Run the Streamlit Dashboard
 
-- **Overview:** alert/incident metrics, alerts by source and latest alerts.
-- **Alerts:** filter alerts by source and inspect the raw payload.
-- **Incidents:** filter existing incident records by severity and status.
-- **Audit log:** review recorded audit events.
-- **About:** scope and safety limitations.
-
-The dashboard is read-only. It does not create or modify incidents, evidence, notes or escalations.
-
-## Run tests
+Open another Terminal tab, move to the project directory, activate the virtual environment, and run:
 
 ```bash
-pytest -v
+cd ~/Downloads/SOC-Incident-Response-Automation
+source .venv/bin/activate
+python -m streamlit run dashboard.py
 ```
 
-Do not report the test suite as passing until this command has completed successfully in your environment.
+Open the local URL printed by Streamlit, usually:
 
-## Project safety and limitations
+http://localhost:8501
 
-- Synthetic data only. Do not upload real company logs or personal information.
-- Response actions are simulated; the project does not block IPs, disable accounts or isolate devices.
-- Missing source fields remain empty; the project must not guess missing facts.
-- The SQLite audit triggers block ordinary UPDATE and DELETE operations on the audit table, but direct access to the database file is not tamper-proof.
-- The uploaded source defines Incident, Evidence, Note and Escalation models, but the Phase 3 workflow/API implementation was not included in this ZIP.
-- The current FastAPI app has only `/health`; the dashboard reads the database directly.
-- Authentication and role-based access control are not implemented. Do not expose this local training app publicly with sensitive data.
+### Dashboard Pages
 
-## Suggested next work
+1. **Overview** — alert and incident metrics.
+2. **Alerts** — filter and inspect security alerts.
+3. **Incidents** — view available incident records.
+4. **Threat Intelligence** — offline IOC extraction and heuristic triage.
+5. **Detection Engineering** — evaluate synthetic telemetry against detection rules.
+6. **Incident Response Playbooks** — review playbooks and record simulated analyst decisions.
+7. **Audit log** — inspect the main application's audit events.
+8. **About** — project capabilities and limitations.
 
-1. Complete and test Phase 3 incident lifecycle APIs.
-2. Connect dashboard incident actions to authenticated API endpoints.
-3. Add role-based access control and stronger audit integrity.
-4. Add MITRE ATT&CK reference data with source/version tracking.
-5. Add CI with automated tests and linting.
-6. Deploy only after security controls and configuration are reviewed.
+## Run Tests
 
+Activate the virtual environment, then run:
 
-## Phase 6 – Threat Intelligence
+```bash
+python -m pytest -v
+```
 
-See [PHASE6_SETUP.md](PHASE6_SETUP.md) for setup and limitations. This phase adds offline IOC extraction, explainable heuristic triage, and low-confidence keyword-based ATT&CK hypotheses. No external reputation API is called.
+The test suite includes unit tests and dashboard regression tests. Report the test result only after running the command successfully in your environment.
+
+## Safety and Limitations
+
+- Synthetic data and controlled training scenarios only.
+- Phase 6 risk scores are heuristic indicators, not proof of malicious activity.
+- Phase 7 detection uses configured rules and synthetic telemetry; it is not a live SIEM integration.
+- MITRE ATT&CK labels are broad tactic/category hypotheses, not confirmed technique identifications.
+- Phase 8 playbooks are simulations. They do not block IP addresses, disable accounts, isolate endpoints, or perform real containment.
+- Authentication and role-based access control are not implemented.
+- Audit records stored in a local SQLite database are not tamper-proof against someone with direct database-file access.
+- Do not expose this training application with real sensitive data.
+
+## Future Improvements
+
+- Connect detection rules to a unified alert and telemetry pipeline.
+- Improve incident lifecycle workflows and API integration.
+- Add stronger authentication and role-based access control.
+- Add versioned MITRE ATT&CK technique references.
+- Add continuous integration and automated security checks.
+- Integrate approved threat-intelligence sources in a controlled environment.
+
+## Author
+
+**Shivling Jangam**
+
+B.Tech AI & ML Student | Aspiring SOC Analyst
+
+- GitHub: https://github.com/shivling-jangam
+- LinkedIn: https://www.linkedin.com/in/shivling-jangam-55a37a415
