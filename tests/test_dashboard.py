@@ -17,6 +17,7 @@ PAGES = [
     "Incident Response Playbooks",
     "SOC Alert Correlation",
     "IOC Reputation Engine",
+    "External Threat Intelligence",
     "Audit log",
     "About",
 ]

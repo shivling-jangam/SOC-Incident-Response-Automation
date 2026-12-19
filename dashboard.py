@@ -25,6 +25,7 @@ from dashboard_phase7 import render_phase7_section
 from dashboard_phase8 import render_phase8_playbooks
 from dashboard_phase9 import render_phase9_section
 from dashboard_phase10 import render_phase10_section
+from dashboard_phase11 import render_phase11_section
 
 
 st.set_page_config(
@@ -145,7 +146,7 @@ with st.sidebar:
     st.header("Navigation")
     page = st.radio(
         "Select view",
-        ["Overview", "Alerts", "Incidents", "Threat Intelligence", "IOC Reputation Engine", "Detection Engineering", "Incident Response Playbooks", "SOC Alert Correlation", "Audit log", "About"],
+        ["Overview", "Alerts", "Incidents", "Threat Intelligence", "IOC Reputation Engine", "External Threat Intelligence", "Detection Engineering", "Incident Response Playbooks", "SOC Alert Correlation", "Audit log", "About"],
         label_visibility="collapsed",
     )
     if st.button("↻ Refresh data", use_container_width=True):
@@ -357,6 +358,8 @@ elif page == "Threat Intelligence":
 
 elif page == "IOC Reputation Engine":
     render_phase10_section(alerts)
+elif page == "External Threat Intelligence":
+    render_phase11_section()
 elif page == "Detection Engineering":
     render_phase7_section()
 

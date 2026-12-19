@@ -4,7 +4,7 @@
 
 A practical Security Operations Center (SOC) portfolio project built to demonstrate alert monitoring, threat intelligence analysis, detection engineering, and simulated incident response workflows.
 
-**Project status:** Phases 1–10 completed. Built with Python, FastAPI, Streamlit, SQLite, SQLAlchemy, and Pandas.
+**Project status:** Phases 1–11 completed. Built with Python, FastAPI, Streamlit, SQLite, SQLAlchemy, and Pandas.
 
 ## Features
 
@@ -191,7 +191,7 @@ The test suite includes unit tests and dashboard regression tests. Report the te
 
 - Phase 10 uses a simulated local IOC feed. SIMULATED_MATCH is not confirmation of real-world malicious activity.
 - NOT_IN_LOCAL_FEED means no local match was found; it does not establish that an indicator is safe.
-- External threat-intelligence provider integrations are not enabled.
+- Phase 11 integrates live VirusTotal and URLhaus provider APIs for analyst-initiated investigations.
 
 ## Future Improvements
 
@@ -210,3 +210,18 @@ B.Tech AI & ML Student | Aspiring SOC Analyst
 
 - GitHub: https://github.com/shivling-jangam
 - LinkedIn: https://www.linkedin.com/in/shivling-jangam-55a37a415
+
+### Phase 11: External Threat Intelligence Integration
+
+- VirusTotal API v3 integration for IP, domain, URL, and file-hash investigations.
+- URLhaus Community API integration for malware URL investigations.
+- Secure API-key configuration through local environment variables.
+- External lookups happen only when an analyst clicks an investigation button.
+- Provider results are separate from the local simulated IOC feed.
+- Handles authentication errors, rate limits, timeouts, and connection failures.
+- Does not visit or download submitted URLs.
+- No matching report does not mean an indicator is safe.
+
+## External Threat Intelligence Setup
+
+Copy .env.example to .env and configure your own API keys. Never commit .env to GitHub or share your API keys.
