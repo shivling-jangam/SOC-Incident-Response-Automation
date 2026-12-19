@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "brute_force",
+    "source": "auth_sim"
+  },
+  {
+    "domain": "brute_force",
+    "source": "auth_sim"
+  },
+  {
+    "domain": "brute_force",
+    "source": "auth_sim"
+  },
+  {
+    "domain": "brute_force",
+    "source": "auth_sim"
+  },
+  {
+    "domain": "brute_force",
+    "source": "auth_sim"
+  },
+  {
+    "domain": "phishing",
+    "source": "mail_sim"
+  },
+  {
+    "domain": "windows_events",
+    "source": "host_sim"
+  },
+  {
+    "domain": "cloudtrail",
+    "source": "cloud_sim"
+  }
+]

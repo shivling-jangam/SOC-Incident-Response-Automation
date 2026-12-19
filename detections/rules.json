@@ -1,0 +1,37 @@
+[
+  {
+    "id": "DET-001",
+    "name": "Repeated Failed Logins",
+    "domain": "brute_force",
+    "severity": "High",
+    "threshold": 5
+  },
+  {
+    "id": "DET-002",
+    "name": "Suspicious Sender or Link",
+    "domain": "phishing",
+    "severity": "High",
+    "threshold": 1
+  },
+  {
+    "id": "DET-003",
+    "name": "Multi-Port Probe Burst",
+    "domain": "port_scan",
+    "severity": "Medium",
+    "threshold": 10
+  },
+  {
+    "id": "DET-004",
+    "name": "Anomalous Host Event",
+    "domain": "windows_events",
+    "severity": "High",
+    "threshold": 1
+  },
+  {
+    "id": "DET-005",
+    "name": "Privileged Cloud API Change",
+    "domain": "cloudtrail",
+    "severity": "Critical",
+    "threshold": 1
+  }
+]

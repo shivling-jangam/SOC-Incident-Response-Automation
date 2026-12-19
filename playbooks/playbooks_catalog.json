@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "simulation_only": true,
+  "playbooks": [
+    {
+      "playbook_id": "PB-BF-001",
+      "name": "Brute-Force Authentication Response",
+      "incident_type": "brute_force",
+      "keywords": [
+        "brute",
+        "failed login",
+        "password spray",
+        "credential stuffing",
+        "ssh failed",
+        "rdp failed"
+      ],
+      "mitre_tactic": "Credential Access (TA0006)",
+      "default_severity": "High",
+      "description": "Guided L1 containment and verification workflow for repeated authentication failures.",
+      "recommended_actions": [
+        {
+          "action_id": "ACT-BF-01",
+          "title": "Simulate Temporary Source IP Block (24h)",
+          "target_type": "ip_address",
+          "explanation": "Stops ongoing automated login attempts from the offending source while preserving forensic logs.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-BF-02",
+          "title": "Simulate Password Reset & MFA Verification Prompt",
+          "target_type": "user_account",
+          "explanation": "Ensures targeted accounts were not compromised and enforces multi-factor authentication.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-BF-03",
+          "title": "Review Authentication Logs for Successful Login Post-Burst",
+          "target_type": "log_review",
+          "explanation": "Verifies whether any single attempt succeeded before containment was applied.",
+          "risk_level": "None"
+        }
+      ]
+    },
+    {
+      "playbook_id": "PB-PH-002",
+      "name": "Phishing Email Triage & Containment",
+      "incident_type": "phishing",
+      "keywords": [
+        "phish",
+        "malicious link",
+        "spoof",
+        "attachment",
+        "credential harvest",
+        "suspicious email"
+      ],
+      "mitre_tactic": "Initial Access (TA0001)",
+      "default_severity": "High",
+      "description": "Simulated L1 email quarantine, sender block, and click-impact verification workflow.",
+      "recommended_actions": [
+        {
+          "action_id": "ACT-PH-01",
+          "title": "Simulate Email Message Quarantine Across Mailboxes",
+          "target_type": "email_message",
+          "explanation": "Prevents additional employees from opening the malicious attachment or clicking embedded links.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-PH-02",
+          "title": "Simulate Sender Domain & URL Indicator Block",
+          "target_type": "indicator",
+          "explanation": "Blocks repeat delivery and outbound browser requests to the phishing infrastructure.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-PH-03",
+          "title": "Simulate Session Token Revocation for Clicking Users",
+          "target_type": "user_account",
+          "explanation": "Invalidates potentially stolen web session cookies if a user interacted with the lure.",
+          "risk_level": "Medium"
+        }
+      ]
+    },
+    {
+      "playbook_id": "PB-MW-003",
+      "name": "Malware Execution Containment",
+      "incident_type": "malware",
+      "keywords": [
+        "malware",
+        "ransomware",
+        "trojan",
+        "payload",
+        "executable",
+        "hash match",
+        "powershell encoded"
+      ],
+      "mitre_tactic": "Execution (TA0002)",
+      "default_severity": "Critical",
+      "description": "Simulated host network isolation and artifact preservation workflow for suspicious binaries.",
+      "recommended_actions": [
+        {
+          "action_id": "ACT-MW-01",
+          "title": "Simulate EDR Host Network Isolation",
+          "target_type": "endpoint",
+          "explanation": "Cuts lateral movement and C2 callbacks while keeping the EDR management channel alive.",
+          "risk_level": "Medium"
+        },
+        {
+          "action_id": "ACT-MW-02",
+          "title": "Simulate Malicious File Hash Blocklist Entry",
+          "target_type": "file_hash",
+          "explanation": "Prevents the same binary from executing on other endpoints across the fleet.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-MW-03",
+          "title": "Simulate Forensic Triage Package Collection",
+          "target_type": "endpoint",
+          "explanation": "Captures running processes, autoruns, and event logs before remediation.",
+          "risk_level": "None"
+        }
+      ]
+    },
+    {
+      "playbook_id": "PB-SL-004",
+      "name": "Suspicious Login & Impossible Travel Response",
+      "incident_type": "suspicious_login",
+      "keywords": [
+        "suspicious login",
+        "impossible travel",
+        "unusual location",
+        "new device",
+        "anomalous login",
+        "tor exit"
+      ],
+      "mitre_tactic": "Initial Access / Persistence (TA0001)",
+      "default_severity": "Medium",
+      "description": "Simulated verification and session containment workflow for anomalous sign-in telemetry.",
+      "recommended_actions": [
+        {
+          "action_id": "ACT-SL-01",
+          "title": "Simulate Active Session Sign-Out & MFA Re-Challenge",
+          "target_type": "user_account",
+          "explanation": "Forces immediate re-authentication without permanently locking out a potentially traveling employee.",
+          "risk_level": "Low"
+        },
+        {
+          "action_id": "ACT-SL-02",
+          "title": "Simulate Out-of-Band User Verification Ticket",
+          "target_type": "user_account",
+          "explanation": "Confirms via secondary channel whether the user initiated the login from the new location.",
+          "risk_level": "None"
+        },
+        {
+          "action_id": "ACT-SL-03",
+          "title": "Simulate Conditional Access Watchlist Tagging",
+          "target_type": "ip_address",
+          "explanation": "Increases telemetry scrutiny on the source ASN/IP for 7 days.",
+          "risk_level": "None"
+        }
+      ]
+    }
+  ]
+}
